@@ -1,0 +1,702 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Talaat Abdelwakel | Portfolio</title>
+
+<link href="css/bootstrap.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+    --dark: #0B1020;
+    --card: #171F35;
+    --gold: #F5C76A;
+    --cyan: #38D9E6;
+    --purple: #9B8AFB;
+    --white: #F8FAFC;
+    --muted: #A7B2CC;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.navbar {
+    background: rgba(11,16,32,.96) !important;
+    border-bottom: 1px solid #F5C76A30;
+    padding: 16px 0;
+    backdrop-filter: blur(12px);
+}
+
+.navbar-brand {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-color { color: var(--gold); }
+
+.nav-link {
+    color: #E2E8F0 !important;
+    transition: .3s;
+}
+
+.nav-link:hover { color: var(--gold) !important; }
+
+section { padding: 85px 0; }
+
+#home {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 85% 20%, #9B8AFB25, transparent 45%),
+        radial-gradient(ellipse at 10% 90%, #38D9E620, transparent 40%),
+        var(--dark);
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #F5C76A55;
+    border-radius: 30px;
+    background: #F5C76A12;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: clamp(38px, 6vw, 66px);
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 20px 0 30px;
+}
+
+.profile-frame {
+    width: 275px;
+    height: 275px;
+    margin: auto;
+    padding: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--cyan), var(--purple));
+    box-shadow: 0 0 45px #F5C76A30, 0 0 80px #38D9E615;
+    animation: float 4s ease-in-out infinite;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--dark);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.btn-custom {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, var(--gold), #E8A83E);
+    color: #101525;
+    border: none;
+}
+
+.btn-gradient:hover {
+    color: #101525;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #F5C76A35;
+}
+
+.btn-outline-custom {
+    color: white;
+    border: 1px solid #64748B;
+}
+
+.btn-outline-custom:hover {
+    background: var(--cyan);
+    color: var(--dark);
+    transform: translateY(-4px);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-weight: 800;
+    font-size: 38px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.title-line {
+    width: 60px;
+    height: 4px;
+    margin: 16px auto;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+}
+
+.custom-card {
+    height: 100%;
+    padding: 28px;
+    background: linear-gradient(145deg, #1B2642, #11182B);
+    border: 1px solid #F5C76A25;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.custom-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: 0 15px 35px #0005;
+}
+
+.custom-card h4,
+.custom-card h5 { font-weight: 700; }
+
+.custom-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #F5C76A18;
+    color: var(--gold);
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.info-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #FFFFFF12;
+    overflow-wrap: anywhere;
+}
+
+.info-row i {
+    color: var(--cyan);
+    margin-right: 8px;
+}
+
+#skills {
+    background: #0E1528;
+}
+
+.skill-card {
+    text-align: center;
+    padding: 28px 12px;
+}
+
+.skill-icon {
+    font-size: 50px;
+    margin-bottom: 16px;
+    transition: .3s;
+}
+
+.skill-card:hover .skill-icon { transform: scale(1.12); }
+
+.html-color { color: #FB7185; }
+.css-color { color: #60A5FA; }
+.bootstrap-color { color: #C4B5FD; }
+.js-color { color: #FACC15; }
+
+.skill-tag {
+    display: inline-block;
+    padding: 5px 13px;
+    background: #38D9E618;
+    color: var(--cyan);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.project-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.project-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.project-card:hover .project-image { transform: scale(1.05); }
+
+.project-content { padding: 24px; }
+
+.project-category {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.project-link {
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-link:hover { color: var(--gold); }
+
+#contact {
+    background:
+        radial-gradient(ellipse at top, #9B8AFB20, transparent 60%),
+        var(--dark);
+}
+
+.contact-card {
+    background: #F8FAFC;
+    color: #172033;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.contact-card .form-label { font-weight: 700; }
+
+.contact-card .form-control {
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 17px;
+}
+
+.contact-card .form-control:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #9B8AFB25;
+}
+
+footer {
+    background: #070B16;
+    border-top: 1px solid #F5C76A30;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer h5 {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+footer p {
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.social-link {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #35415D;
+    border-radius: 50%;
+    color: var(--cyan);
+    text-decoration: none;
+    margin: 12px 4px;
+    transition: .3s;
+}
+
+.social-link:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+@media(max-width:767px) {
+    section { padding: 60px 0; }
+
+    #home {
+        text-align: center;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .hero-title { font-size: 40px; }
+
+    .hero-description { font-size: 16px; }
+
+    .profile-frame {
+        width: 210px;
+        height: 210px;
+        margin-top: 35px;
+    }
+
+    .section-title h2 { font-size: 30px; }
+
+    .custom-card { padding: 22px; }
+
+    .navbar-brand { font-size: 18px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#home">
+    <span class="brand-color">Mohammed</span> Portfolio
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navMenu"
+aria-controls="navMenu" aria-expanded="false"
+aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<div class="navbar-nav ms-auto">
+<a href="#home" class="nav-link">Home</a>
+<a href="#about" class="nav-link">About</a>
+<a href="#skills" class="nav-link">Skills</a>
+<a href="#projects" class="nav-link">Projects</a>
+<a href="#contact" class="nav-link">Contact</a>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-7">
+<span class="hero-label">
+<i class="bi bi-stars me-2"></i>Welcome To My Portfolio
+</span>
+
+<h1 class="hero-title">
+Hi, I'm <span class="gradient-text">Mohammed</span>
+</h1>
+
+<h2 class="h3 brand-color">Talaat Abdelwakel</h2>
+<h3 class="h5 mt-3">Web Developer</h3>
+
+<p class="hero-description">
+I build modern, responsive and user-friendly websites using
+HTML, CSS, Bootstrap and JavaScript. I love turning creative
+ideas into beautiful digital experiences.
+</p>
+
+<a href="#projects" class="btn-custom btn-gradient me-2 mb-2">
+<i class="bi bi-briefcase me-2"></i>My Projects
+</a>
+
+<a href="#contact" class="btn-custom btn-outline-custom mb-2">
+Contact Me
+</a>
+</div>
+
+<div class="col-md-5 text-center mt-4">
+<div class="profile-frame">
+<img src="assets/img/person.jpg"
+alt="Mohammed Talaat Abdelwakel">
+</div>
+<p class="mt-4 brand-color">
+<i class="bi bi-code-slash me-2"></i>Creative Developer
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="section-title">
+<h2>About <span class="gradient-text">Me</span></h2>
+<div class="title-line"></div>
+<p>Get to know me better</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-6">
+<div class="custom-card">
+<div class="icon-box"><i class="bi bi-person-workspace"></i></div>
+<h4>Who Am I?</h4>
+<p>
+I am Mohammed Talaat Abdelwakel, a passionate web developer
+who enjoys learning new technologies and creating useful
+digital experiences.
+</p>
+<p>
+My goal is to build clean, responsive and easy-to-use websites
+with modern designs and smooth interactions.
+</p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="custom-card">
+<div class="icon-box"><i class="bi bi-person-lines-fill"></i></div>
+<h4>Personal Information</h4>
+
+<div class="info-row">
+<i class="bi bi-person-fill"></i>
+<strong>Name:</strong> Mohammed Talaat Abdelwakel
+</div>
+
+<div class="info-row">
+<i class="bi bi-envelope-fill"></i>
+<strong>Email:</strong> YOUR_EMAIL@example.com
+</div>
+
+<div class="info-row">
+<i class="bi bi-geo-alt-fill"></i>
+<strong>Location:</strong> Egypt
+</div>
+
+<div class="info-row">
+<i class="bi bi-code-slash"></i>
+<strong>Role:</strong> Web Developer
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+<div class="section-title">
+<h2>My <span class="gradient-text">Skills</span></h2>
+<div class="title-line"></div>
+<p>Technologies I use to build websites</p>
+</div>
+
+<div class="row g-4">
+<div class="col-6 col-md-3">
+<div class="custom-card skill-card">
+<i class="bi bi-filetype-html skill-icon html-color"></i>
+<h5>HTML5</h5>
+<span class="skill-tag">Structure</span>
+</div>
+</div>
+
+<div class="col-6 col-md-3">
+<div class="custom-card skill-card">
+<i class="bi bi-filetype-css skill-icon css-color"></i>
+<h5>CSS3</h5>
+<span class="skill-tag">Styling</span>
+</div>
+</div>
+
+<div class="col-6 col-md-3">
+<div class="custom-card skill-card">
+<i class="bi bi-bootstrap-fill skill-icon bootstrap-color"></i>
+<h5>Bootstrap</h5>
+<span class="skill-tag">Responsive</span>
+</div>
+</div>
+
+<div class="col-6 col-md-3">
+<div class="custom-card skill-card">
+<i class="bi bi-filetype-js skill-icon js-color"></i>
+<h5>JavaScript</h5>
+<span class="skill-tag">Interactive</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+<div class="section-title">
+<h2>My <span class="gradient-text">Projects</span></h2>
+<div class="title-line"></div>
+<p>Some projects I have worked on</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="custom-card project-card">
+<img src="https://placehold.co/600x400/171F35/F5C76A?text=Student+System"
+class="project-image" alt="Student System">
+<div class="project-content">
+<span class="project-category">MANAGEMENT</span>
+<h5 class="mt-3">Student System</h5>
+<p>A simple system for managing student records.</p>
+<a href="#contact" class="project-link">
+View Project <i class="bi bi-arrow-up-right"></i>
+</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="custom-card project-card">
+<img src="https://placehold.co/600x400/171F35/38D9E6?text=Personal+Website"
+class="project-image" alt="Personal Website">
+<div class="project-content">
+<span class="project-category">PORTFOLIO</span>
+<h5 class="mt-3">Personal Website</h5>
+<p>A personal website to showcase skills and work.</p>
+<a href="#contact" class="project-link">
+View Project <i class="bi bi-arrow-up-right"></i>
+</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="custom-card project-card">
+<img src="https://placehold.co/600x400/171F35/9B8AFB?text=Online+Store"
+class="project-image" alt="Online Store">
+<div class="project-content">
+<span class="project-category">E-COMMERCE</span>
+<h5 class="mt-3">Online Store</h5>
+<p>A modern online store with attractive product cards.</p>
+<a href="#contact" class="project-link">
+View Project <i class="bi bi-arrow-up-right"></i>
+</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="section-title">
+<h2>Contact <span class="gradient-text">Me</span></h2>
+<div class="title-line"></div>
+<p>Have a project in mind? Let's talk.</p>
+</div>
+
+<div class="row justify-content-center">
+<div class="col-md-7 col-lg-6">
+<div class="contact-card">
+<form id="contactForm">
+
+<label for="name" class="form-label">Your Name</label>
+<input type="text" id="name" name="name"
+class="form-control" placeholder="Enter your name" required>
+
+<label for="email" class="form-label">Your Email</label>
+<input type="email" id="email" name="email"
+class="form-control" placeholder="name@example.com" required>
+
+<label for="message" class="form-label">Your Message</label>
+<textarea id="message" name="message" class="form-control"
+rows="4" placeholder="Write your message" required></textarea>
+
+<button type="submit" class="btn-custom btn-gradient w-100">
+<i class="bi bi-send me-2"></i>Send Message
+</button>
+
+<p id="notice" class="mt-3 mb-0 text-center"
+style="display:none;color:#B45309;" role="status"></p>
+
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<h5>Mohammed Talaat Abdelwakel</h5>
+<p>Building ideas into websites.</p>
+
+<a href="#" class="social-link" aria-label="GitHub">
+<i class="bi bi-github"></i>
+</a>
+
+<a href="#" class="social-link" aria-label="LinkedIn">
+<i class="bi bi-linkedin"></i>
+</a>
+
+<a href="#" class="social-link" aria-label="Facebook">
+<i class="bi bi-facebook"></i>
+</a>
+
+<p class="mt-3">
+&copy; <span id="year"></span> Mohammed Talaat Abdelwakel.
+All Rights Reserved.
+</p>
+</div>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const notice = document.getElementById("notice");
+    notice.style.display = "block";
+    notice.textContent =
+        "The form is ready, but an email service must be connected to send messages.";
+});
+</script>
+
+</body>
+</html>
